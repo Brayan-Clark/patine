@@ -335,6 +335,7 @@ function layout({ title, description, pathname, body, jsonld = [], type = 'websi
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(pathname)}">
+${cfg.verification?.google ? `<meta name="google-site-verification" content="${esc(cfg.verification.google)}">` : ''}${cfg.verification?.bing ? `<meta name="msvalidate.01" content="${esc(cfg.verification.bing)}">` : ''}
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${cfg.name}">
 <meta property="og:locale" content="${cfg.locale}">
@@ -852,7 +853,7 @@ for (const g of guides) {
           datePublished: g.date,
           dateModified: g.date,
           inLanguage: 'fr-FR',
-          author: { '@type': 'Organization', name: cfg.name, url: abs('/') },
+          author: { '@type': 'Person', name: cfg.about.person, url: abs('/a-propos/') },
           publisher: { '@type': 'Organization', name: cfg.name, logo: { '@type': 'ImageObject', url: abs('/favicon.svg') } },
           mainEntityOfPage: abs(g.url),
           ...(ogDefault ? { image: ogDefault } : {}),
@@ -956,22 +957,39 @@ pages.pop(); // le carnet n'a rien à faire dans le sitemap
 }
 
 // Qui sommes-nous
-simple(
-  '/a-propos/',
-  'Qui sommes-nous',
-  'Patine est une revue indépendante qui recommande des objets conçus pour durer. Qui écrit, comment on choisit, comment on se finance.',
-  `<p class="lead">Patine est né d’un agacement : racheter tous les deux ans la même poêle, le même sac, le même chargeur. Nous pensons qu’un objet bien conçu doit <strong>s’améliorer avec le temps, pas s’user</strong>.</p>
-  <h2>Qui écrit</h2>
-  <p><strong>${esc(cfg.about.person)}</strong> — ${esc(cfg.about.bio)}</p>
-  <h2>Comment nous choisissons</h2>
-  <p>Chaque objet est analysé selon les cinq critères de l’<a href="${u('/methode/')}">Indice Patine</a> : matériaux, réparabilité, garantie, intemporalité et valeur d’usage. Nous croisons les informations des fabricants, les conditions de garantie, la disponibilité des pièces détachées, l’historique des modèles et les retours d’utilisateurs.</p>
-  <p>Les prix, les stocks et les avis clients des marchands sont relevés automatiquement plusieurs fois par jour. Les notes, elles, sont toujours attribuées à la main.</p>
-  <h2>Notre indépendance</h2>
-  <p>Aucune marque ne paie pour apparaître ici. Nous gagnons une commission quand vous achetez via certains liens, sans surcoût pour vous. Tous les détails sont sur la page <a href="${u('/transparence/')}">Transparence</a>.</p>
-  <h2>Nous écrire</h2>
-  <p>Une erreur, un objet qui mériterait sa place, une question ? <a href="${u('/contact/')}">Contactez-nous</a>.</p>`,
-  0.5
-);
+{
+  const A = cfg.about;
+  const personLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: A.person,
+    jobTitle: A.role,
+    address: { '@type': 'PostalAddress', addressLocality: 'Antsiranana', addressCountry: 'MG' },
+    sameAs: Object.values(A.links || {}),
+    worksFor: { '@type': 'Organization', name: cfg.name, url: abs('/') },
+  };
+  const body = `<section class="wrap page-head">${crumbs([['Accueil', '/'], ['Qui sommes-nous', '/a-propos/']])}<p class="eyebrow">Qui sommes-nous</p><h1 class="display display--m">${esc(A.hook)}</h1></section>
+<section class="wrap about">
+  <aside class="about__card">
+    <div class="about__mark">${LOGO}</div>
+    <p class="about__name">${esc(A.person)}</p>
+    <p class="about__role">${esc(A.role)}</p>
+    <p class="about__loc">${esc(A.location)}</p>
+    <ul class="about__links">${Object.entries(A.links || {}).map(([k, v]) => `<li><a href="${esc(v)}" rel="me noopener" target="_blank">${esc(k)} ↗</a></li>`).join('')}</ul>
+  </aside>
+  <div class="prose prose--page">
+    ${A.bio.map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('')}
+    <h2>Comment nous choisissons</h2>
+    <p>Chaque objet est analysé selon les cinq critères de l’<a href="${u('/methode/')}">Indice Patine</a> : matériaux, réparabilité, garantie, intemporalité et valeur d’usage. Nous croisons les informations des fabricants, les conditions de garantie, la disponibilité des pièces détachées, l’historique des modèles et les retours d’utilisateurs.</p>
+    <p>Les prix, les stocks et les avis clients des marchands sont relevés automatiquement plusieurs fois par jour. Les notes, elles, sont toujours attribuées à la main.</p>
+    <h2>Notre indépendance</h2>
+    <p>Aucune marque ne paie pour apparaître ici. Nous gagnons une commission quand vous achetez via certains liens, sans surcoût pour vous. Tous les détails sont sur la page <a href="${u('/transparence/')}">Transparence</a>.</p>
+    <h2>Nous écrire</h2>
+    <p>Une erreur, un objet qui mériterait sa place, une question ? <a href="${u('/contact/')}">Contactez-nous</a>.</p>
+  </div>
+</section>`;
+  page('/a-propos/', { title: 'Qui sommes-nous', description: `${A.person}, ${A.role.toLowerCase()} basé à Madagascar : pourquoi Patine recommande des objets conçus pour durer, et comment le site est financé.`, body, type: 'profile', jsonld: [personLd, crumbsLd([['Accueil', '/'], ['Qui sommes-nous', '/a-propos/']])] }, 0.5);
+}
 
 // Contact
 simple(

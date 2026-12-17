@@ -59,8 +59,8 @@
 
 Ouvrez `site.config.js` et remplissez :
 
-1. `editor` : votre nom, adresse, e-mail et directeur de la publication. Si vous avez un **NIF** ou un **STAT**, mettez-le dans `registration`.
-2. `about` : votre prénom et 2 ou 3 phrases **vraies** sur vous. Les marchands Awin et Google veulent voir une vraie personne.
+1. ✅ `editor` et `about` sont déjà remplis à partir de votre portfolio. **Il reste à compléter l'adresse postale** (rue ou quartier) dans `editor.address`, et à ajouter votre **NIF** ou **STAT** dans `registration` si vous en avez un.
+2. Relisez la page **Qui sommes-nous** et ajustez-la si une phrase ne vous ressemble pas.
 3. `contactFormAction` : créez un formulaire gratuit sur [formspree.io](https://formspree.io) ou [web3forms.com](https://web3forms.com) et collez l'URL d'envoi.
 
 Puis vérifiez en local :
@@ -130,12 +130,30 @@ Suivez la publication dans **Actions → Production**. Quelques minutes plus tar
 
 ---
 
-## Étape 4 : Se faire connaître de Google (10 minutes)
+## Étape 4 : Se faire connaître de Google (15 minutes, juste après la mise en ligne)
 
-1. [Google Search Console](https://search.google.com/search-console) → ajoutez votre site → validez la propriété (méthode « balise HTML » ou « fichier HTML »).
-2. **Sitemaps** → soumettez `sitemap.xml`.
-3. Faites de même sur [Bing Webmaster Tools](https://www.bing.com/webmasters) : on peut importer le site directement depuis Search Console.
-4. *(Facultatif)* Statistiques sans cookie : créez un compte [GoatCounter](https://www.goatcounter.com) et mettez le code dans `goatcounter`. Les clics vers les marchands sont alors comptés automatiquement, par objet et par marchand.
+**Google Search Console** est un outil **gratuit** de Google. Il sert à :
+- **prévenir Google** que votre site existe et lui donner la liste des pages (le *sitemap*) ;
+- voir **les recherches** qui amènent des visiteurs, et à quelle position vous apparaissez ;
+- être **alerté** si une page pose problème (erreur, page non indexée, mobile).
+
+Sans lui, Google finit par trouver le site, mais en plusieurs semaines. Avec lui, les pages sont souvent indexées en quelques jours.
+
+**Mise en place :**
+1. Allez sur [search.google.com/search-console](https://search.google.com/search-console) avec votre compte Google.
+2. **Ajouter une propriété → « Préfixe de l'URL »**, puis entrez l'adresse exacte du site (par exemple `https://patine.pages.dev/`).
+3. Méthode de validation **« Balise HTML »**. Google affiche une ligne comme `<meta name="google-site-verification" content="AbC123…">`. Copiez **uniquement** la valeur de `content`.
+4. Collez-la dans `site.config.js → verification.google`, puis :
+   ```bash
+   git commit -am "Vérification Google" && git push && npm run release
+   ```
+5. Une fois la publication terminée, revenez dans Search Console et cliquez sur **Valider**.
+6. Menu **Sitemaps** : entrez `sitemap.xml`, puis **Envoyer**.
+7. *(Facultatif, 2 minutes)* Sur [Bing Webmaster Tools](https://www.bing.com/webmasters), choisissez **« Importer depuis Google Search Console »**. Bing alimente aussi DuckDuckGo et Ecosia.
+
+> Les premiers chiffres apparaissent sous 2 à 3 jours. Ensuite, consultez le rapport **Performances** chaque semaine : il dit quels sujets attirent du monde, donc quels guides écrire ensuite.
+
+*(Facultatif)* Statistiques de visite sans cookie : créez un compte [GoatCounter](https://www.goatcounter.com) et mettez le code dans `goatcounter`. Les clics vers les marchands sont alors comptés automatiquement.
 
 ---
 

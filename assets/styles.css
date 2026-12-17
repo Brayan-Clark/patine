@@ -637,3 +637,17 @@ button { font: inherit; color: inherit; }
 .quiz__name:hover { text-decoration: underline; }
 .cta-quiz { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); padding: 1.6rem 1.8rem; border: 1px solid var(--ink); border-radius: var(--r); box-shadow: 5px 5px 0 var(--ink); background: var(--paper-2); }
 .cta-quiz p { margin: 0; font: 500 1.35rem/1.3 var(--serif); }
+
+/* ── qui sommes-nous ─────────────────────────────────────── */
+.about { display: grid; grid-template-columns: 280px 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.about__card { position: sticky; top: 90px; padding: 1.6rem; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper-2); box-shadow: 5px 5px 0 var(--ink); }
+.about__mark .mark { width: 56px; height: 56px; margin-bottom: 1rem; }
+.about__card p { margin: 0; }
+.about__name { font: 500 1.45rem/1.2 var(--serif); }
+.about__role { color: var(--ink-2); font-size: 0.9rem; margin-top: 0.3rem !important; }
+.about__loc { font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-top: 0.8rem !important; }
+.about__links { list-style: none; padding: 0; margin: 1.2rem 0 0; border-top: 1px solid var(--line); }
+.about__links li { border-bottom: 1px solid var(--line); }
+.about__links a { display: block; padding: 0.55rem 0; text-decoration: none; font-size: 0.92rem; }
+.about__links a:hover { color: var(--verdigris); }
+@media (max-width: 820px) { .about { grid-template-columns: 1fr; } .about__card { position: static; } }

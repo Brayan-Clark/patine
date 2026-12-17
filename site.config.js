@@ -68,18 +68,38 @@ export default {
 
   // Mentions légales (obligatoires — LCEN art. 6 pour un site visant la France).
   editor: {
-    name: '[Votre nom ou raison sociale]',
-    address: '[Votre adresse postale, ville, Madagascar]',
-    email: '[contact@votre-domaine.fr]',
-    director: '[Nom du directeur de la publication]',
+    name: 'Clarco Raherinandrasana',
+    // ⚠️ Complétez avec votre adresse postale complète (rue/quartier) : exigée pour un site commercial.
+    address: 'Antsiranana (Diego-Suarez), Madagascar',
+    email: 'brayanraherinandrasana@gmail.com',
+    director: 'Clarco Raherinandrasana',
     // Facultatif : NIF / STAT si vous êtes immatriculé à Madagascar
     registration: '',
   },
 
   // Page « Qui sommes-nous » : une vraie personne rassure Google, Awin et les marques.
   about: {
-    person: '[Votre prénom]',
-    bio: "[2-3 phrases sur vous : pourquoi les objets durables vous passionnent, ce que vous possédez et utilisez depuis des années…]",
+    person: 'Clarco Raherinandrasana',
+    role: 'Fondateur de Patine · développeur full-stack',
+    location: 'Antsiranana (Diego-Suarez), Madagascar',
+    hook: 'Mon métier, c’est de construire des logiciels pensés pour durer. Patine applique la même exigence aux objets du quotidien.',
+    bio: [
+      'Je suis développeur full-stack et mobile depuis 2018, aujourd’hui chez MADA-Digital, à Antsiranana. Dans mon travail, un bon système se reconnaît à trois choses : il est solide, on peut le réparer, et il vieillit bien au lieu de devoir être réécrit tous les deux ans.',
+      'J’ai créé Patine parce que j’ai voulu appliquer ces mêmes critères aux objets qu’on achète. Une poêle, un couteau, un téléphone : est-ce bien construit ? Peut-on le réparer ? Combien coûte-t-il vraiment, une fois divisé par ses années de service ? L’Indice Patine et le coût par année d’usage sont nés de ces questions.',
+      'Je suis aussi passionné d’open source, et le site lui-même est construit dans cet esprit : léger, rapide, sans cookie ni publicité, et ses prix sont relevés automatiquement plusieurs fois par jour.',
+    ],
+    links: {
+      Portfolio: 'https://clarco-mada-digital.github.io',
+      LinkedIn: 'https://www.linkedin.com/in/clarco-raherinandrasana',
+      GitHub: 'https://github.com/clarco-mada-digital',
+    },
+  },
+
+  // Codes de vérification (Google Search Console → « Balise HTML », Bing Webmaster Tools).
+  // Collez uniquement la valeur de content="…".
+  verification: {
+    google: '',
+    bing: '',
   },
 
   // Formulaire de contact sans serveur. Créez un formulaire gratuit sur
