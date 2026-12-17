@@ -70,7 +70,7 @@ export default {
   editor: {
     name: 'Clarco Raherinandrasana',
     // ⚠️ Complétez avec votre adresse postale complète (rue/quartier) : exigée pour un site commercial.
-    address: 'Antsiranana (Diego-Suarez), Madagascar',
+    address: 'Scama Antsiranana 201 (Diego-Suarez), Madagascar',
     email: 'brayanraherinandrasana@gmail.com',
     director: 'Clarco Raherinandrasana',
     // Facultatif : NIF / STAT si vous êtes immatriculé à Madagascar
