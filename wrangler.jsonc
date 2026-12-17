@@ -1,0 +1,14 @@
+// Configuration Cloudflare (Workers + fichiers statiques).
+// Aucun code serveur : Cloudflare sert simplement le dossier dist/.
+// Publication uniquement via le workflow « Production » (npm run release).
+{
+  "name": "patine",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

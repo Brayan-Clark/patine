@@ -4,7 +4,8 @@
 #  • toutes les 6 h                         → le robot (prix, photos, bons plans),
 #                                             UNIQUEMENT si la variable PATINE_LIVE = true
 #
-# Hébergement : Cloudflare Pages si la variable CLOUDFLARE_PROJECT est définie,
+# Hébergement : Cloudflare (Workers + fichiers statiques, voir wrangler.jsonc) si la
+# variable CLOUDFLARE_PROJECT est définie (avec SITE_URL = adresse publique du site),
 # sinon GitHub Pages en secours. Voir GUIDE-LANCEMENT.md.
 # Les données du robot vivent sur la branche « data » (jamais mélangées au code).
 name: Production
@@ -87,20 +88,20 @@ jobs:
       - name: Images de partage manquantes
         run: node scripts/og.js || echo "Chrome indisponible, images ignorées"
 
-      # ── Cible Cloudflare Pages ───────────────────────────────
+      # ── Cible Cloudflare (wrangler.jsonc) ────────────────────
       - name: Construire (Cloudflare)
         if: vars.CLOUDFLARE_PROJECT != ''
         run: node src/build.js && node scripts/check.js
         env:
-          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.pages.dev', vars.CLOUDFLARE_PROJECT) }}
+          SITE_URL: ${{ vars.SITE_URL }}
           BASE_PATH: ''
-      - name: Publier sur Cloudflare Pages
+      - name: Publier sur Cloudflare (Workers, fichiers statiques)
         if: vars.CLOUDFLARE_PROJECT != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=main --commit-dirty=true
+          command: deploy --name=${{ vars.CLOUDFLARE_PROJECT }}
 
       # ── Cible GitHub Pages (secours) ─────────────────────────
       - id: pages

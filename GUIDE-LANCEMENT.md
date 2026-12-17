@@ -102,17 +102,18 @@ C'est sans risque : pousser `main` ne publie rien.
 
 ---
 
-## Étape 3 : Préparer l'hébergement sur Cloudflare Pages (20 minutes)
+## Étape 3 : Préparer l'hébergement sur Cloudflare (20 minutes)
 
-**Pourquoi Cloudflare et pas GitHub Pages ?** Les règles de GitHub Pages **interdisent** les sites surtout commerciaux. Cloudflare Pages est **gratuit, autorise l'usage commercial** et n'a pas de limite de bande passante.
+**Pourquoi Cloudflare et pas GitHub Pages ?** Les règles de GitHub Pages **interdisent** les sites surtout commerciaux. Cloudflare est **gratuit, autorise l'usage commercial**, et les visites de fichiers statiques y sont gratuites et illimitées.
+
+> En 2026, Cloudflare a fusionné « Pages » dans **« Workers »**. Patine utilise donc *Workers + fichiers statiques* (voir `wrangler.jsonc`). Aucun code serveur ne tourne : Cloudflare sert simplement le dossier `dist/`.
 
 1. Créez un compte gratuit sur [dash.cloudflare.com](https://dash.cloudflare.com).
-2. **Workers & Pages → Create → Pages → Direct Upload**, nommez le projet `patine` puis validez. L'adresse sera `https://patine.pages.dev`. Si ce nom est pris, choisissez-en un autre.
-3. **Account ID** : copiez-le depuis la page d'accueil du tableau de bord (colonne de droite).
-4. **API Token** : *My Profile → API Tokens → Create Token*, avec la permission *Account › Cloudflare Pages › Edit*.
-5. Sur GitHub, dans le dépôt → **Settings → Secrets and variables → Actions** :
-   - onglet **Secrets** : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` ;
-   - onglet **Variables** : `CLOUDFLARE_PROJECT` = `patine` et, plus tard, `SITE_URL` = votre domaine.
+2. Ouvrez une fois **Workers & Pages** dans le tableau de bord. Cela crée votre sous-domaine `xxx.workers.dev`, et le site aura l'adresse `https://patine.xxx.workers.dev`.
+3. **API Token** : *My Profile → API Tokens → Create Token → modèle « Edit Cloudflare Workers » → Use template*. Choisissez votre compte dans *Account Resources*, puis *Continue → Create Token*. Copiez la clé (elle ne s'affiche qu'une fois).
+4. Dans GitHub → **Settings → Secrets and variables → Actions** :
+   - **Secrets** : `CLOUDFLARE_API_TOKEN` (la clé de l'étape 3) et `CLOUDFLARE_ACCOUNT_ID` ;
+   - **Variables** : `CLOUDFLARE_PROJECT` = `patine` et `SITE_URL` = `https://patine.xxx.workers.dev` (ou votre domaine).
 
 ## Étape 3 bis : Le lancement 🚀
 
@@ -126,7 +127,7 @@ Suivez la publication dans **Actions → Production**. Quelques minutes plus tar
 
 **Republier sans rien changer** (par exemple après avoir ajouté un secret) : **Actions → Production → Run workflow**.
 
-**Nom de domaine (plus tard, environ 10 €/an) :** `patine.pages.dev` suffit pour démarrer et pour Awin. Un vrai domaine (`.fr`, `.com`) inspire plus confiance. Ajoutez-le dans Cloudflare (*Custom domains*), puis mettez à jour `SITE_URL` (variable GitHub) et `domain` (`site.config.js`).
+**Nom de domaine (plus tard, environ 10 €/an) :** L'adresse `workers.dev` suffit pour démarrer et pour Awin. Un vrai domaine (`.fr`, `.com`) inspire plus confiance. Ajoutez-le dans Cloudflare (*Workers & Pages → patine → Settings → Domains & Routes*), puis mettez à jour la variable GitHub `SITE_URL`.
 
 ---
 
@@ -141,7 +142,7 @@ Sans lui, Google finit par trouver le site, mais en plusieurs semaines. Avec lui
 
 **Mise en place :**
 1. Allez sur [search.google.com/search-console](https://search.google.com/search-console) avec votre compte Google.
-2. **Ajouter une propriété → « Préfixe de l'URL »**, puis entrez l'adresse exacte du site (par exemple `https://patine.pages.dev/`).
+2. **Ajouter une propriété → « Préfixe de l'URL »**, puis entrez l'adresse exacte du site (par exemple `https://patine.xxx.workers.dev/`).
 3. Méthode de validation **« Balise HTML »**. Google affiche une ligne comme `<meta name="google-site-verification" content="AbC123…">`. Copiez **uniquement** la valeur de `content`.
 4. Collez-la dans `site.config.js → verification.google`, puis :
    ```bash
