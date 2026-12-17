@@ -1,0 +1,129 @@
+# Production : publie le site.
+#  • push sur la branche « production »  → via `npm run release` (mise en ligne volontaire)
+#  • bouton « Run workflow »               → republication manuelle
+#  • toutes les 6 h                         → le robot (prix, photos, bons plans),
+#                                             UNIQUEMENT si la variable PATINE_LIVE = true
+#
+# Hébergement : Cloudflare Pages si la variable CLOUDFLARE_PROJECT est définie,
+# sinon GitHub Pages en secours. Voir GUIDE-LANCEMENT.md.
+# Les données du robot vivent sur la branche « data » (jamais mélangées au code).
+name: Production
+
+on:
+  push:
+    branches: [production]
+  schedule:
+    - cron: '23 */6 * * *' # heure décalée, demandé par Awin
+  workflow_dispatch:
+
+permissions:
+  contents: write # branche « data »
+  issues: write # ticket « nouveaux candidats »
+  pages: write
+  id-token: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Le robot planifié ne tourne qu'une fois le site lancé.
+    if: github.event_name != 'schedule' || vars.PATINE_LIVE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Récupérer les données du robot (branche data)
+        run: |
+          if git fetch --depth=1 origin data 2>/dev/null; then
+            git checkout FETCH_HEAD -- data/ && git reset -q
+            echo "Données restaurées."
+          else
+            echo "Pas encore de données (premier lancement)."
+          fi
+
+      - name: Relever les données réelles (Awin, Amazon)
+        run: node scripts/fetch-live.js
+        env:
+          AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
+          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
+          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+
+      - name: Sauvegarder les données sur la branche data
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          [ -f data/live.json ] || [ -f data/prices.json ] || { echo "Rien à sauvegarder."; exit 0; }
+          tmp=$(mktemp -d)
+          mkdir -p "$tmp/data"
+          cp data/live.json data/prices.json data/candidates.json "$tmp/data/" 2>/dev/null || true
+          cd "$tmp"
+          git init -q -b data
+          git config user.name "patine-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "data: relevé du $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+          echo "Données sauvegardées."
+
+      - name: Mettre à jour le ticket « Nouveaux candidats »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s data/candidates.md ] || exit 0
+          gh label create candidats --color 00826A --description "Produits repérés par le robot" 2>/dev/null || true
+          n=$(gh issue list --label candidats --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file data/candidates.md
+          else gh issue create --title "🔎 Nouveaux produits repérés par le robot" --label candidats --body-file data/candidates.md; fi
+
+      - name: Images de partage manquantes
+        run: node scripts/og.js || echo "Chrome indisponible, images ignorées"
+
+      # ── Cible Cloudflare Pages ───────────────────────────────
+      - name: Construire (Cloudflare)
+        if: vars.CLOUDFLARE_PROJECT != ''
+        run: node src/build.js && node scripts/check.js
+        env:
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.pages.dev', vars.CLOUDFLARE_PROJECT) }}
+          BASE_PATH: ''
+      - name: Publier sur Cloudflare Pages
+        if: vars.CLOUDFLARE_PROJECT != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=main --commit-dirty=true
+
+      # ── Cible GitHub Pages (secours) ─────────────────────────
+      - id: pages
+        if: vars.CLOUDFLARE_PROJECT == ''
+        uses: actions/configure-pages@v5
+      - name: Construire (GitHub Pages)
+        if: vars.CLOUDFLARE_PROJECT == ''
+        run: node src/build.js && node scripts/check.js
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - if: vars.CLOUDFLARE_PROJECT == ''
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy-github:
+    needs: build
+    if: vars.CLOUDFLARE_PROJECT == ''
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

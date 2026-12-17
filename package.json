@@ -1,0 +1,19 @@
+{
+  "name": "patine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Patine — les objets qui vieillissent bien. Site d'affiliation statique, zéro dépendance.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "node src/build.js && node scripts/serve.js",
+    "build": "node src/build.js",
+    "serve": "node scripts/serve.js",
+    "check": "node src/build.js && node scripts/check.js",
+    "release": "node scripts/release.js",
+    "og": "node scripts/og.js",
+    "live": "node scripts/fetch-live.js"
+  }
+}
