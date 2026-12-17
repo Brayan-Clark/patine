@@ -98,7 +98,7 @@ export default {
   // Codes de vérification (Google Search Console → « Balise HTML », Bing Webmaster Tools).
   // Collez uniquement la valeur de content="…".
   verification: {
-    google: '',
+    google: '9155XkrNt5In2FOQykNS_VLLIdPubfuaQrvceizzkGs',
     bing: '',
   },
 
