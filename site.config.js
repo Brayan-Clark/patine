@@ -30,7 +30,7 @@ export default {
     // https://partenaires.amazon.fr → « Identifiant de suivi », ex. "patine-21"
     amazonTag: '',
     // https://www.awin.com → votre « Publisher ID » (chiffres)
-    awinPublisherId: '',
+    awinPublisherId: '3191991',
   },
 
   // Marchands. `awinMid` = identifiant de l'annonceur sur Awin, à renseigner
