@@ -15,6 +15,8 @@
 | N° éditeur Awin enregistré dans le site | ✅ (publié au prochain `npm run release`) |
 | Logo de marque pour les profils (`marque/logo-patine-300.png`) | ✅ |
 | **8 candidatures envoyées** (via Claude in Chrome) | ⏳ En attente de réponse |
+| Profil Awin complété (description longue, site, contact) | ✅ |
+| **Robot allumé** (`PATINE_LIVE=true`, secret `AWIN_FEED_LIST_URL`) : toutes les 6 h, veille sur 31 catalogues FR | ✅ |
 
 ---
 
