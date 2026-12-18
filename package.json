@@ -14,6 +14,7 @@
     "check": "node src/build.js && node scripts/check.js",
     "release": "node scripts/release.js",
     "og": "node scripts/og.js",
-    "live": "node scripts/fetch-live.js"
+    "live": "node scripts/fetch-live.js",
+    "pins": "node scripts/pins.js"
   }
 }

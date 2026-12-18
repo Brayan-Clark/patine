@@ -100,6 +100,8 @@ export default {
   verification: {
     google: '9155XkrNt5In2FOQykNS_VLLIdPubfuaQrvceizzkGs',
     bing: '',
+    // Pinterest → Paramètres → Revendiquer → site web → « Ajouter une balise HTML » : valeur de content="…"
+    pinterest: '',
   },
 
   // Formulaire de contact sans serveur. Créez un formulaire gratuit sur

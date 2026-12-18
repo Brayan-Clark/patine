@@ -335,7 +335,7 @@ function layout({ title, description, pathname, body, jsonld = [], type = 'websi
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(pathname)}">
-${cfg.verification?.google ? `<meta name="google-site-verification" content="${esc(cfg.verification.google)}">` : ''}${cfg.verification?.bing ? `<meta name="msvalidate.01" content="${esc(cfg.verification.bing)}">` : ''}
+${cfg.verification?.google ? `<meta name="google-site-verification" content="${esc(cfg.verification.google)}">` : ''}${cfg.verification?.bing ? `<meta name="msvalidate.01" content="${esc(cfg.verification.bing)}">` : ''}${cfg.verification?.pinterest ? `<meta name="p:domain_verify" content="${esc(cfg.verification.pinterest)}">` : ''}
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${cfg.name}">
 <meta property="og:locale" content="${cfg.locale}">
