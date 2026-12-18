@@ -56,9 +56,9 @@ export default {
       'Leatherman', 'Victorinox', 'Darn Tough', 'Fjällräven', 'Lamy', 'Casio', 'Fairphone',
       'Mauviel', 'Pyrex', 'Kaweco', 'Patagonia',
     ],
-    watchKeywords: ['garantie a vie', 'garantie 25 ans', 'fonte', 'acier carbone', 'reparable'],
+    watchKeywords: ['garantie a vie', 'garantie 25 ans', 'poele en fonte', 'cocotte en fonte', 'acier carbone', 'reparable'],
     // Mots qui écartent un produit de la veille (accessoires, consommables, lots…)
-    ignoreWords: ['etui', 'lot de', 'housse', 'recharge', 'cartouche', 'joint', 'accessoire', 'piece detachee', 'pochette', 'support'],
+    ignoreWords: ['encens', 'decoration', 'etui', 'lot de', 'housse', 'recharge', 'cartouche', 'joint', 'accessoire', 'piece detachee', 'pochette', 'support'],
     maxCandidates: 25,
   },
 
