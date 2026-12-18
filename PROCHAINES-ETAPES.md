@@ -1,6 +1,6 @@
 # 🧭 Patine : où on en est et la suite
 
-*Mis à jour le 18 décembre 2026.*
+*Mis à jour le 18 décembre 2026 (soir).*
 
 ## ✅ Déjà fait
 
@@ -14,6 +14,7 @@
 | Compte Awin créé et actif : **éditeur n° 3191991** (Madagascar, aucun dépôt demandé) | ✅ |
 | N° éditeur Awin enregistré dans le site | ✅ (publié au prochain `npm run release`) |
 | Logo de marque pour les profils (`marque/logo-patine-300.png`) | ✅ |
+| **8 candidatures envoyées** (via Claude in Chrome) | ⏳ En attente de réponse |
 
 ---
 
@@ -34,7 +35,26 @@ Le serveur `awin` est bien ajouté à Claude Code, mais la connexion a échoué 
 - [ ] Si ça échoue encore : écrire au **support Awin** (Support → Contact) avec une capture de l'erreur. Le compte est tout neuf (badge « new »), l'accès MCP n'est peut-être pas encore ouvert.
 - **Plan B, qui marche sans MCP :** on cherche les marchands ensemble par captures d'écran (Advertisers → Join Programmes).
 
-### 3. Postuler chez les marchands — *ensemble*
+### 3. Candidatures envoyées le 18/12 — *attendre les réponses*
+
+| Marchand | ID Awin (`awinMid`) | Notes |
+|---|---|---|
+| Zwilling FR (Staub) | 13212 | 8 %, cookie 60 j, commission plus élevée possible pour les éditeurs de contenu |
+| Peugeot Saveurs | 25594 | Taux d'acceptation 26 %. ⚠️ « Exposure Level 5 » : risque de retard de paiement |
+| Knivesandtools FR | 116303 | 6 354 produits (Opinel, Victorinox, Leatherman) |
+| Darty FR | 7735 | 3 à 8 %, cookie 15 j. **Liens textes à faire valider avant diffusion** |
+| Fnac FR | 12665 | Jusqu'à 10 %, cookie 10 j |
+| Back Market FR | 25197 | 3 à 7 %, paiements accélérés. **Contenus à faire valider avant diffusion** |
+| Hardloop FR | 23831 | 5 à 7 % pour le contenu. **Flux produits sur demande** après validation |
+| Trek Expert FR | 62027 | Outdoor, 461 988 produits |
+
+- [ ] Surveiller les e-mails Awin : acceptations et refus.
+- [ ] À chaque acceptation : Claude ajoute le marchand (`awinMid`) au catalogue, puis `npm run release`.
+- [ ] Darty et Back Market : envoyer les pages concernées pour validation **avant** d'y placer leurs liens.
+- [ ] Hardloop : demander le flux produits une fois accepté.
+- [ ] Plus tard : AfB FR, KitchenAid FR (et repostuler chez les refus quand le site aura du trafic).
+
+### 3 bis. (Ancien) Postuler chez les marchands
 - [ ] Chercher dans **Advertisers → Join Programmes**, filtre **France**, les marques et boutiques de nos objets : cuisine / art de la table, coutellerie, outdoor / randonnée, high-tech / téléphonie, papeterie, grands magasins.
 - [ ] Pour chaque marchand pertinent : vérifier la commission, la durée du cookie, l'existence d'un **flux produits**, et les sources de trafic autorisées (contenu / SEO).
 - [ ] Postuler avec un message personnalisé (Claude le rédige).
