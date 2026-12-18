@@ -1,6 +1,6 @@
 # 🧭 Patine : où on en est et la suite
 
-*Mis à jour le 18 décembre 2026 (soir).*
+*Mis à jour le 19 décembre 2026.*
 
 ## ✅ Déjà fait
 
@@ -17,6 +17,8 @@
 | **8 candidatures envoyées** (via Claude in Chrome) | ⏳ En attente de réponse |
 | Profil Awin complété (description longue, site, contact) | ✅ |
 | **Robot allumé** (`PATINE_LIVE=true`, secret `AWIN_FEED_LIST_URL`) : toutes les 6 h, veille sur 31 catalogues FR | ✅ |
+| 3 nouveaux guides (cocotte, smartphone reconditionné, randonnée) : 13 guides en tout | ✅ |
+| **Pinterest** : compte Business `pinterest.com/patine_objets`, site revendiqué, 5 tableaux, **5 épingles publiées + 22 programmées** (2 par jour, du 19 au 29/12, à 14:00 et 22:00, heure de Madagascar) | ✅ |
 
 ---
 
@@ -71,7 +73,7 @@ Le serveur `awin` est bien ajouté à Claude Code, mais la connexion a échoué 
 
 ### 5. Faire venir des visiteurs (en continu)
 - [ ] **1 guide par semaine** (Claude peut rédiger, toi tu relis et tu ajoutes ton avis personnel).
-- [ ] Compte **Pinterest Business** « Patine » + épingler les images `assets/og/*.png` (3 à 5 par semaine).
+- [x] Pinterest lancé. **Après le 29/12** : 3 à 5 nouvelles épingles par semaine (images verticales via `npm run pins`, dans `marque/pins/`). Idéalement, ajouter de vraies photos d'objets.
 - [ ] Regarder **Search Console → Performances** chaque semaine pour choisir les prochains sujets.
 - [ ] *(Plus tard)* Nom de domaine (~10 €/an) quand le site commence à avoir des visites.
 
