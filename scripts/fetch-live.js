@@ -14,7 +14,8 @@
 //   candidates.json/md nouveaux produits repérés pour validation
 //
 //  Secrets (variables d'environnement) :
-//   AWIN_FEED_KEY                 clé « Create-a-Feed » (≠ clé API Awin)
+//   AWIN_FEED_LIST_URL            adresse « Feed List Download » (Toolbox → Create-a-Feed)
+//                                 (ou AWIN_FEED_KEY : la clé seule, l'adresse est reconstruite)
 //   AMAZON_CREDENTIAL_ID / _SECRET identifiants Creators API
 //   AMAZON_PARTNER_TAG            (sinon site.config.js → amazonTag)
 //
@@ -37,7 +38,10 @@ fs.mkdirSync(DATA, { recursive: true });
 const log = (...a) => console.log('[live]', ...a);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const num = (v) => {
-  const n = parseFloat(String(v ?? '').replace(/[^\d.,-]/g, '').replace(',', '.'));
+  let t = String(v ?? '').replace(/[^\d.,-]/g, '');
+  if (t.includes(',') && t.includes('.')) t = t.lastIndexOf(',') > t.lastIndexOf('.') ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  else t = t.replace(',', '.');
+  const n = parseFloat(t);
   return Number.isFinite(n) && n > 0 ? n : null;
 };
 const httpsUrl = (u) => {
@@ -105,24 +109,59 @@ async function fetchStream(url) {
   const rest = Readable.from((async function* () { if (head.length) yield head; for (let r = await it.next(); !r.done; r = await it.next()) yield r.value; })());
   return head[0] === 0x1f && head[1] === 0x8b ? rest.pipe(zlib.createGunzip()) : rest;
 }
-const pick = (row, keys) => { for (const k of keys) if (row[k] != null && String(row[k]).trim() !== '') return String(row[k]).trim(); return ''; };
+// Les flux existent en deux formats : « Awin » (product_name, search_price…)
+// et « Google » (title, price « 12.99 EUR », image_link…). On lit les deux,
+// sans tenir compte de la casse des en-têtes.
+const pick = (row, keys) => {
+  for (const k of keys) {
+    const v = row[k] ?? row[k.toLowerCase()] ?? row[k.toUpperCase()];
+    if (v != null && String(v).trim() !== '') return String(v).trim();
+  }
+  return '';
+};
+const F = {
+  name: ['product_name', 'title'],
+  brand: ['brand_name', 'brand'],
+  price: ['search_price', 'store_price', 'display_price', 'sale_price', 'price'],
+  rrp: ['rrp_price', 'base_price', 'product_price_old', 'price'],
+  stock: ['in_stock', 'stock_status', 'is_for_sale', 'availability'],
+  merchant: ['merchant_name'],
+  url: ['aw_deep_link', 'link', 'merchant_deep_link'],
+  delivery: ['delivery_cost', 'shipping'],
+  rating: ['average_rating', 'rating', 'product_rating'],
+  reviews: ['reviews', 'number_of_reviews', 'product_review_count'],
+  image: ['large_image', 'merchant_image_url', 'aw_image_url', 'image_link'],
+  ean: ['ean', 'product_GTIN', 'gtin'],
+  description: ['description', 'product_short_description'],
+};
+// Lien traqué : on garde un lien awin1.com tel quel, sinon on l'enveloppe.
+const PUB = env.AWIN_PUBLISHER_ID || cfg.affiliates.awinPublisherId;
+const tracked = (url, advertiserId) => {
+  if (!url) return null;
+  if (/^https:\/\/(www\.)?awin1\.com\//.test(url)) return url;
+  return PUB && advertiserId ? `https://www.awin1.com/cread.php?awinmid=${advertiserId}&awinaffid=${PUB}&ued=${encodeURIComponent(url)}` : null;
+};
 
 // ── AWIN ─────────────────────────────────────────────────────
 async function awin() {
-  const listUrl = env.AWIN_LIST_URL || (env.AWIN_FEED_KEY && `https://productdata.awin.com/datafeed/list/apikey/${env.AWIN_FEED_KEY}`);
-  if (!listUrl) { log('Awin : pas de AWIN_FEED_KEY, ignoré.'); return null; }
+  // Adresse « Feed List Download » (Toolbox → Create-a-Feed, en haut de page).
+  const listUrl =
+    env.AWIN_FEED_LIST_URL ||
+    (env.AWIN_FEED_KEY && PUB && `https://ui.awin.com/productdata-darwin-download/publisher/${PUB}/${env.AWIN_FEED_KEY}/1/feedList`);
+  if (!listUrl) { log('Awin : pas de AWIN_FEED_LIST_URL, ignoré.'); return null; }
   const regions = (env.AWIN_REGIONS || 'FR').split(',').map((s) => s.trim().toUpperCase());
   // politesse demandée par Awin : ne pas taper pile à l'heure
-  if (!env.AWIN_LIST_URL) await sleep(10_000 + Math.random() * 50_000);
+  if (!env.AWIN_NO_DELAY) await sleep(10_000 + Math.random() * 50_000);
   const feeds = [];
   for await (const f of csvRecords(await fetchStream(listUrl))) {
     const status = norm(f['Membership Status']);
     const region = String(f['Primary Region'] || '').toUpperCase();
-    if (/not|non/.test(status) || !/active|joined/.test(status)) continue;
     if (regions.length && region && !regions.includes(region)) continue;
-    if (f.URL) feeds.push({ id: f['Feed ID'], name: f['Advertiser Name'], url: f.URL });
+    // Rejoint → offres et prix. Non rejoint → veille seulement (ses liens ne rapportent rien).
+    const joined = !/not|non/.test(status) && /active|joined/.test(status);
+    if (f.URL) feeds.push({ id: f['Feed ID'], advertiserId: f['Advertiser ID'], name: f['Advertiser Name'], url: f.URL, joined });
   }
-  log(`Awin : ${feeds.length} flux actifs.`);
+  log(`Awin : ${feeds.filter((f) => f.joined).length} flux de marchands rejoints, ${feeds.filter((f) => !f.joined).length} en veille.`);
   const found = {}; // slug → merchant → offre
   const candidates = new Map();
   let rows = 0;
@@ -130,46 +169,49 @@ async function awin() {
     try {
       for await (const r of csvRecords(await fetchStream(feed.url))) {
         rows++;
-        const name = pick(r, ['product_name']);
-        const brand = pick(r, ['brand_name']);
-        const price = num(pick(r, ['search_price', 'store_price', 'display_price']));
+        const name = pick(r, F.name);
+        const brand = pick(r, F.brand);
+        const price = num(pick(r, F.price));
         if (!name || !price) continue;
         const text = norm(`${brand} ${name}`);
-        const stockRaw = norm(pick(r, ['in_stock', 'stock_status', 'is_for_sale']));
-        const inStock = stockRaw === '' ? true : /^(1|yes|true|oui|in stock|en stock|instock)$/.test(stockRaw);
+        const stockRaw = norm(pick(r, F.stock)).replace(/_/g, ' ');
+        const inStock = stockRaw === '' ? true : /^(1|yes|true|oui|in stock|en stock|instock|available|disponible)$/.test(stockRaw);
+        const rrp = num(pick(r, F.rrp));
         const offer = {
-          merchant: pick(r, ['merchant_name']) || feed.name,
+          merchant: pick(r, F.merchant) || feed.name,
           title: name,
           price,
-          rrp: num(pick(r, ['rrp_price', 'base_price', 'product_price_old'])),
+          rrp: rrp && rrp > price ? rrp : null,
           currency: pick(r, ['currency']) || 'EUR',
-          url: httpsUrl(pick(r, ['aw_deep_link'])),
+          url: httpsUrl(tracked(pick(r, F.url), feed.advertiserId)),
           inStock,
-          delivery: num(pick(r, ['delivery_cost'])),
-          rating: num(pick(r, ['average_rating', 'rating'])),
-          reviews: num(pick(r, ['reviews', 'number_of_reviews'])),
-          image: httpsUrl(pick(r, ['large_image', 'merchant_image_url', 'aw_image_url'])),
-          ean: pick(r, ['ean', 'product_GTIN']),
+          delivery: num(pick(r, F.delivery)),
+          rating: num(pick(r, F.rating)),
+          reviews: num(pick(r, F.reviews)),
+          image: httpsUrl(pick(r, F.image)),
+          ean: pick(r, F.ean),
+          advertiserId: feed.advertiserId,
           source: 'awin',
         };
         if (!offer.url) continue;
         if (offer.rating && offer.rating > 5) offer.rating = Math.round((offer.rating / 20) * 10) / 10; // notes sur 100
-        const slug = matchProduct(text, price);
+        const slug = feed.joined ? matchProduct(text, price) : null;
         if (slug) {
           const byM = (found[slug] ??= {});
           const prev = byM[offer.merchant];
           if (!prev || (offer.inStock && !prev.inStock) || (offer.inStock === prev.inStock && offer.price < prev.price)) byM[offer.merchant] = offer;
           continue;
         }
+        if (matchProduct(text, price)) continue; // déjà au catalogue (chez un marchand non rejoint)
         // veille : produit d'une marque/thème surveillé, absent du catalogue
         const b = norm(brand);
         const brandHit = watchBrands.some((w) => b === w || text.startsWith(w + ' '));
-        const kwHit = watchKw.some((k) => text.includes(k) || norm(pick(r, ['description'])).includes(k));
+        const kwHit = watchKw.some((k) => text.includes(k) || norm(pick(r, F.description)).includes(k));
         if ((brandHit || kwHit) && offer.image && offer.inStock && !ignoreKw.some((k) => text.includes(k))) {
           const key = text.slice(0, 80);
-          const score = (brandHit ? 2 : 0) + (kwHit ? 1 : 0) + (offer.rating ? offer.rating / 5 : 0) + Math.min(offer.reviews || 0, 500) / 500;
+          const score = (brandHit ? 2 : 0) + (kwHit ? 1 : 0) + (offer.rating ? offer.rating / 5 : 0) + Math.min(offer.reviews || 0, 500) / 500 + (feed.joined ? 1 : 0);
           const prev = candidates.get(key);
-          if (!prev || prev.price > offer.price) candidates.set(key, { ...offer, brand, score });
+          if (!prev || prev.price > offer.price) candidates.set(key, { ...offer, brand, score, joined: feed.joined });
         }
       }
     } catch (e) {
@@ -261,7 +303,7 @@ if (aw) {
   writeJson('candidates.json', aw.candidates);
   const md = aw.candidates.length
     ? `Le robot a repéré **${aw.candidates.length} produits** de marques ou thèmes surveillés, absents du catalogue (mise à jour du ${TODAY}).\n\nPour en ajouter un : copiez une fiche dans \`content/catalogue.js\`, remplissez notes et durée, puis ajoutez une règle \`match\`.\n\n| | Produit | Marchand | Prix | Note |\n|---|---|---|---|---|\n` +
-      aw.candidates.map((c) => `| <img src="${c.image}" width="60"> | **${c.title.replace(/\|/g, '/')}**<br>${c.brand || ''} | ${c.merchant} | ${c.price.toFixed(2)} €${c.rrp && c.rrp > c.price ? ` ~~${c.rrp.toFixed(2)} €~~` : ''} | ${c.rating ? `${c.rating}/5 (${c.reviews || '?'} avis)` : '—'} |`).join('\n')
+      aw.candidates.map((c) => `| <img src="${c.image}" width="60"> | **${c.title.replace(/\|/g, '/')}**<br>${c.brand || ''} | ${c.merchant}${c.joined ? ' ✅' : ' *(à rejoindre)*'} | ${c.price.toFixed(2)} €${c.rrp && c.rrp > c.price ? ` ~~${c.rrp.toFixed(2)} €~~` : ''} | ${c.rating ? `${c.rating}/5 (${c.reviews || '?'} avis)` : '—'} |`).join('\n')
     : '';
   fs.writeFileSync(path.join(DATA, 'candidates.md'), md);
 }

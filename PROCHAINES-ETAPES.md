@@ -62,8 +62,8 @@ Le serveur `awin` est bien ajouté à Claude Code, mais la connexion a échoué 
 - [ ] Une fois accepté : noter l'**ID annonceur** (`awinMid`) → Claude l'ajoute au catalogue → `npm run release`.
 
 ### 4. Allumer le robot des prix — *ensemble, 5 min*
-- [ ] Awin → **Toolbox → Create-a-Feed** → copier la **clé de flux** (dans l'URL de téléchargement).
-- [ ] GitHub → Settings → Secrets → **`AWIN_FEED_KEY`** (coller via le site GitHub, pas en ligne de commande).
+- [ ] Awin → **Toolbox → Create-a-Feed** → copier l'adresse **« Feed List Download »** (en haut de page).
+- [ ] GitHub → Settings → Secrets → **`AWIN_FEED_LIST_URL`** (coller via le site GitHub, pas en ligne de commande).
 - [ ] GitHub → Variables → **`PATINE_LIVE` = `true`**.
 - [ ] Actions → **Production → Run workflow**. Résultat : vraies photos, vrais prix, bons plans et historique, mis à jour toutes les 6 h.
 

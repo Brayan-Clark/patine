@@ -104,7 +104,7 @@ Si aucune source n'est branchée, ou si une source tombe en panne, le site affic
 
 | Secret | Où le trouver | Disponible quand |
 |---|---|---|
-| `AWIN_FEED_KEY` | Awin → Toolbox → **Create-a-Feed**, la clé incluse dans l'URL de téléchargement. Attention, ce n'est pas la clé API Awin. | Dès que vous êtes accepté chez un marchand (certains ouvrent leur catalogue avant) |
+| `AWIN_FEED_LIST_URL` | Awin → Toolbox → **Create-a-Feed** → l'adresse complète du cadre **« Feed List Download »** en haut de page (elle contient une clé : à garder secrète). | Dès que vous êtes accepté chez un marchand (certains ouvrent leur catalogue avant) |
 | `AMAZON_CREDENTIAL_ID` / `AMAZON_CREDENTIAL_SECRET` | Associates Central → Tools → **Creators API** | ⚠️ Il faut **10 ventes sur les 30 derniers jours** |
 | `AMAZON_PARTNER_TAG` | Votre identifiant de suivi (`xxx-21`) | Dès l'inscription |
 
@@ -129,7 +129,7 @@ Les prix hors de la fourchette 0,4× à 2,5× du budget sont ignorés, ce qui é
 
 ### Tester en local
 ```bash
-AWIN_FEED_KEY=xxxx node scripts/fetch-live.js   # remplit data/
+AWIN_FEED_LIST_URL='https://ui.awin.com/productdata-darwin-download/…' node scripts/fetch-live.js   # remplit data/
 npm run dev
 ```
 

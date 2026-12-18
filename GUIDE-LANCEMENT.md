@@ -192,8 +192,8 @@ Une fois accepté sur Awin, vous devez **postuler chez chaque marchand**.
 
 ## Étape 7 : Brancher le robot sur les vraies données (5 minutes)
 
-1. Awin → **Toolbox → Create-a-Feed**. La clé de flux est dans l'URL de téléchargement (ce n'est **pas** la clé API).
-2. GitHub → Secrets → ajoutez **`AWIN_FEED_KEY`**.
+1. Awin → **Toolbox → Create-a-Feed** : copier l'adresse complète du cadre **« Feed List Download »**, en haut de la page.
+2. GitHub → Secrets → ajoutez **`AWIN_FEED_LIST_URL`**.
 3. Vérifiez que la variable `PATINE_LIVE` vaut `true`, puis lancez **Actions → Production → Run workflow**. Dès lors, toutes les 6 heures :
    - les photos et les **prix réels** apparaissent sur les fiches ;
    - la page **Bons plans** se remplit toute seule ;
