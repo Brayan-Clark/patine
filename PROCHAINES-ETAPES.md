@@ -46,15 +46,15 @@ Le serveur `awin` est bien ajouté à Claude Code, mais la connexion a échoué 
 | Zwilling FR (Staub) | 13212 | 8 %, cookie 60 j, commission plus élevée possible pour les éditeurs de contenu |
 | Peugeot Saveurs | 25594 | Taux d'acceptation 26 %. ⚠️ « Exposure Level 5 » : risque de retard de paiement |
 | Knivesandtools FR | 116303 | 6 354 produits (Opinel, Victorinox, Leatherman) |
-| Darty FR | 7735 | 3 à 8 %, cookie 15 j. **Liens textes à faire valider avant diffusion** |
-| Fnac FR | 12665 | Jusqu'à 10 %, cookie 10 j |
+| Darty FR | 7735 | ❌ **Refusé le 21/12** : pas assez de trafic visible sur SimilarWeb. Repostuler avec un domaine propre + trafic (≈ mars 2027) |
+| Fnac FR | 12665 | ❌ **Refusé le 21/12** (même motif probable). Repostuler avec Darty |
 | Back Market FR | 25197 | 3 à 7 %, paiements accélérés. **Contenus à faire valider avant diffusion** |
 | Hardloop FR | 23831 | 5 à 7 % pour le contenu. **Flux produits sur demande** après validation |
 | Trek Expert FR | 62027 | Outdoor, 461 988 produits |
 
 - [ ] Surveiller les e-mails Awin : acceptations et refus.
 - [ ] À chaque acceptation : Claude ajoute le marchand (`awinMid`) au catalogue, puis `npm run release`.
-- [ ] Darty et Back Market : envoyer les pages concernées pour validation **avant** d'y placer leurs liens.
+- [ ] Back Market : envoyer les pages concernées pour validation **avant** d'y placer ses liens (Darty : refusé, voir plus haut).
 - [ ] Hardloop : demander le flux produits une fois accepté.
 - [ ] Plus tard : AfB FR, KitchenAid FR (et repostuler chez les refus quand le site aura du trafic).
 
