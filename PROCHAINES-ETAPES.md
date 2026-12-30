@@ -44,13 +44,13 @@ Le serveur `awin` est bien ajouté à Claude Code, mais la connexion a échoué 
 | Marchand | ID Awin (`awinMid`) | Notes |
 |---|---|---|
 | Zwilling FR (Staub) | 13212 | 8 %, cookie 60 j, commission plus élevée possible pour les éditeurs de contenu |
-| Peugeot Saveurs | 25594 | Taux d'acceptation 26 %. ⚠️ « Exposure Level 5 » : risque de retard de paiement |
+| Peugeot Saveurs | 25594 | ❌ **Refusé le 28/12** : « ne travaille pas avec ce type d'éditeurs » (définitif) |
 | Knivesandtools FR | 116303 | 6 354 produits (Opinel, Victorinox, Leatherman) |
 | Darty FR | 7735 | ❌ **Refusé le 21/12** : pas assez de trafic visible sur SimilarWeb. Repostuler avec un domaine propre + trafic (≈ mars 2027) |
 | Fnac FR | 12665 | ❌ **Refusé le 21/12** (même motif probable). Repostuler avec Darty |
 | Back Market FR | 25197 | 3 à 7 %, paiements accélérés. **Contenus à faire valider avant diffusion** |
 | Hardloop FR | 23831 | 5 à 7 % pour le contenu. **Flux produits sur demande** après validation |
-| Trek Expert FR | 62027 | Outdoor, 461 988 produits |
+| Trek Expert FR | 62027 | ✅ **Accepté le 28/12**. Le robot le lit déjà (marchand rejoint) |
 
 - [ ] Surveiller les e-mails Awin : acceptations et refus.
 - [ ] À chaque acceptation : Claude ajoute le marchand (`awinMid`) au catalogue, puis `npm run release`.
