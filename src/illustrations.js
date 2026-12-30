@@ -86,6 +86,13 @@ const ART = {
     <path d="M90 30h56v18H90z"/>
     <path class="t" d="M98 30v18M106 30v18M114 30v18M122 30v18M130 30v18M138 30v18"/>
     <path class="t" d="M95 132c8 6 18 8 28 8M168 140c6 4 10 12 8 22"/>`,
+  jacket: `
+    <path class="f" d="M96 28L120 38L144 28L178 44L196 148L176 152L168 96V164H72V96L64 152L44 148L62 44Z"/>
+    <path d="M96 28L120 38L144 28L178 44L196 148L176 152L168 96V164H72V96L64 152L44 148L62 44Z"/>
+    <path d="M96 28c4 12 12 18 24 20 12-2 20-8 24-20"/>
+    <path d="M120 48v116"/>
+    <path class="t" d="M72 82h96M72 104h96M72 126h96M72 148h96M56 80l14 3M51 112l15 3M188 80l-14 3M193 112l-15 3"/>
+    <path d="M84 116h18M138 116h18M46 140l18 4M194 140l-18 4"/>`,
   backpack: `
     <rect class="f" x="66" y="48" width="108" height="114" rx="20"/>
     <rect x="66" y="48" width="108" height="114" rx="20"/>

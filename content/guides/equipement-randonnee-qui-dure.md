@@ -43,3 +43,5 @@ En itinérance ou en bivouac, une pince multifonction répare un bâton, une bou
 ## Où économiser, où investir
 
 **Investissez** dans ce qui touche le corps et la sécurité : sac, chaussettes, chaussures. **Économisez** sur ce qui ne s'use presque pas, comme une gourde en inox ou une lampe frontale simple. Et avant d'acheter du neuf, pensez à la **réparation**. Beaucoup de marques outdoor la proposent.
+
+Pour les vêtements chauds, lisez aussi notre guide [doudoune et polaire : choisir des vêtements outdoor qui durent](/guides/vetements-outdoor-qui-durent/).

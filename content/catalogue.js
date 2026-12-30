@@ -431,6 +431,66 @@ export const products = [
     ],
   },
 
+  {
+    slug: 'doudoune-patagonia-nano-puff',
+    name: 'Doudoune synthétique Nano Puff',
+    brand: 'Patagonia',
+    category: 'textile',
+    kind: 'jacket',
+    since: 2008,
+    origin: 'États-Unis (design)',
+    price: 230,
+    lifespan: 10,
+    cheap: { label: 'Doudoune légère premier prix', price: 40, lifespan: 2 },
+    scores: { materiaux: 8, reparabilite: 9, garantie: 9, intemporalite: 8, usage: 9 },
+    verdict: 'Une doudoune que la marque répare au lieu de la remplacer.',
+    summary:
+      "Isolation synthétique PrimaLoft, qui garde sa chaleur même humide, et tissu extérieur recyclé. Elle se compresse dans sa propre poche et se porte autant en ville qu'en randonnée. Surtout, Patagonia répare ses vêtements : fermeture, accroc ou couture, la doudoune repart pour des années.",
+    pros: [
+      'Chaude même mouillée, contrairement au duvet',
+      'Service de réparation de la marque (Worn Wear)',
+      'Garantie Ironclad contre les défauts',
+      'Légère et compressible',
+    ],
+    cons: ['Prix élevé neuf', 'Moins chaude que le duvet à poids égal'],
+    care: ['Lavage en machine à 30 °C, fermetures fermées', 'Séchage à basse température ou à l’air', 'Faire réparer un accroc au lieu de le laisser s’agrandir'],
+    warranty: 'Garantie Ironclad Patagonia et service de réparation (voir conditions de la marque).',
+    match: { all: ['patagonia', 'nano'], none: ['sans manche', 'gilet', 'enfant', 'kid', 'bebe', 'baby', 'sac', 'pouch'] },
+    offers: [
+      { merchant: 'amazon', query: 'Patagonia Nano Puff doudoune' },
+      { merchant: 'marque', url: 'https://eu.patagonia.com/' },
+    ],
+  },
+  {
+    slug: 'polaire-patagonia-r1',
+    name: 'Polaire technique R1',
+    brand: 'Patagonia',
+    category: 'textile',
+    kind: 'jacket',
+    since: 1999,
+    origin: 'États-Unis (design)',
+    price: 170,
+    lifespan: 12,
+    cheap: { label: 'Polaire de grande surface', price: 15, lifespan: 2 },
+    scores: { materiaux: 9, reparabilite: 8, garantie: 9, intemporalite: 9, usage: 8 },
+    verdict: 'La polaire des alpinistes, quasiment inchangée depuis 1999.',
+    summary:
+      "Tissu à petite grille qui laisse respirer pendant l'effort et garde la chaleur à l'arrêt. Contrairement aux polaires bon marché, elle ne bouloche presque pas et garde sa forme lavage après lavage. Une couche intermédiaire qu'on garde une décennie.",
+    pros: [
+      'Respirante à l’effort, chaude à l’arrêt',
+      'Ne bouloche pas, garde sa forme',
+      'Réparable par la marque',
+    ],
+    cons: ['Laisse passer le vent : il faut une veste par-dessus', 'Coupe ajustée'],
+    care: ['Lavage à 30 °C, sans adoucissant', 'Séchage à l’air', 'Un filet de lavage limite le relargage de microfibres'],
+    warranty: 'Garantie Ironclad Patagonia et service de réparation (voir conditions de la marque).',
+    match: { all: ['patagonia', 'r1'], none: ['sans manche', 'gilet', 'enfant', 'kid', 'legging', 'pantalon', 'bonnet'] },
+    offers: [
+      { merchant: 'amazon', query: 'Patagonia R1 polaire' },
+      { merchant: 'marque', url: 'https://eu.patagonia.com/' },
+    ],
+  },
+
   // ── BUREAU ───────────────────────────────────────────────
   {
     slug: 'stylo-plume-lamy-safari',
