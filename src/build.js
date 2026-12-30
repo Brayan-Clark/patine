@@ -1085,6 +1085,7 @@ ${pages.map((p) => `  <url><loc>${p.loc}</loc><lastmod>${p.lastmod}</lastmod><pr
 </urlset>
 `
 );
+if (cfg.verification?.indexnow) write(`${cfg.verification.indexnow}.txt`, cfg.verification.indexnow);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: ${u('/carnet/')}\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 write(
   'feed.xml',

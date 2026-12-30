@@ -102,6 +102,8 @@ export default {
     bing: '',
     // Pinterest → Paramètres → Revendiquer → site web → « Ajouter une balise HTML » : valeur de content="…"
     pinterest: 'de9873ca828e905e94c56675fc1fd454',
+    // IndexNow (Bing, Yandex, Seznam…) : clé PUBLIQUE, publiée dans /<clé>.txt. Prévenus à chaque mise en production.
+    indexnow: '4c28768e83c9004eba03ba379dfafe2f',
   },
 
   // Formulaire de contact sans serveur. Créez un formulaire gratuit sur

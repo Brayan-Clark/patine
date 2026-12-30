@@ -103,6 +103,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_HIDE_BANNER: 'true'
           WRANGLER_SEND_METRICS: 'false'
+      - name: Prévenir Bing & co (IndexNow)
+        if: vars.CLOUDFLARE_PROJECT != '' && github.event_name != 'schedule'
+        run: node scripts/indexnow.js
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
 
       # ── Cible GitHub Pages (secours) ─────────────────────────
       - id: pages
