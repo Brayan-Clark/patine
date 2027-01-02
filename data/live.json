@@ -1,0 +1,53 @@
+{
+ "fetchedAt": "2027-01-02T18:37:56.450Z",
+ "products": {
+  "polaire-patagonia-r1": {
+   "image": {
+    "url": "https://cdn.blazimg.com/1800/product/p/a/patagonia-40236-tlgr-treeline-green-6aea27532d423-1.webp",
+    "source": "Trek Expert FR"
+   },
+   "offers": [
+    {
+     "merchant": "Trek Expert FR",
+     "title": "Polaire col rond Patagonia R1 Air",
+     "price": 110,
+     "rrp": null,
+     "currency": "EUR",
+     "url": "https://www.awin1.com/pclick.php?p=46662907373&a=3191991&m=62027",
+     "inStock": true,
+     "delivery": 7.99,
+     "rating": null,
+     "reviews": null,
+     "image": "https://cdn.blazimg.com/1800/product/p/a/patagonia-40236-tlgr-treeline-green-6aea27532d423-1.webp",
+     "ean": "199346145336",
+     "advertiserId": "62027",
+     "source": "awin"
+    }
+   ]
+  },
+  "doudoune-patagonia-nano-puff": {
+   "image": {
+    "url": "https://cdn.blazimg.com/1800/product/p/a/patagonia_84242-btgn_green_1.webp",
+    "source": "Trek Expert FR"
+   },
+   "offers": [
+    {
+     "merchant": "Trek Expert FR",
+     "title": "Doudoune Patagonia Nano",
+     "price": 170,
+     "rrp": null,
+     "currency": "EUR",
+     "url": "https://www.awin1.com/pclick.php?p=45203942782&a=3191991&m=62027",
+     "inStock": true,
+     "delivery": null,
+     "rating": null,
+     "reviews": null,
+     "image": "https://cdn.blazimg.com/1800/product/p/a/patagonia_84242-btgn_green_1.webp",
+     "ean": "196924804319",
+     "advertiserId": "62027",
+     "source": "awin"
+    }
+   ]
+  }
+ }
+}
